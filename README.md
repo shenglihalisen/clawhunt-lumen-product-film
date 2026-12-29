@@ -2,6 +2,8 @@
 
 ![首屏截图](evidence/shot_1440.png)
 
+![768px](evidence/shot_768.png) · ![390px](evidence/shot_390.png)
+
 
 给虚构的「LUMEN ONE 便携投影仪」做的一支 30 秒产品片。没有视频素材，也没有动画库——整支片子是 `drawFrame(t)` 在 1280×720 画布上一帧一帧画出来的。给定 `t`（毫秒）一定得到同一帧，所以能定格、能抽帧、能逐帧比对。
 
@@ -48,6 +50,8 @@
 - 缓动只有两条：easeOutCubic 和 easeInOutCubic，参数写在 spec 里。
 - 分镜之间：320 ms 淡入，260 ms 背景遮罩淡出。
 - `?clean=1` 会把外框全藏掉、画布固定 1280×720，方便截帧。
+
+> 逐条验收自查：[ACCEPTANCE.md](ACCEPTANCE.md)
 
 ## 已知边界
 
