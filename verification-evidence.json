@@ -1,7 +1,7 @@
 {
  "task": "lumen-product-film",
- "checks_total": 68,
- "passed": 68,
+ "checks_total": 75,
+ "passed": 75,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "600"
+   "detail": "583.3"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(600, 600)"
+   "detail": "(583.3, 583.3)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -343,6 +343,41 @@
    "name": "evidence exists: shot_1440.png",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "a11y: CSS defines :focus-visible styles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS honours prefers-reduced-motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: page exposes keyboard-focusable controls",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README embeds a screenshot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README has a known-limits section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: negative ?t clamps to 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "edge: ?t beyond duration clamps to 30000",
+   "ok": true,
+   "detail": "30000"
   }
  ],
  "reference_similarity": 1.0,

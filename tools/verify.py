@@ -404,6 +404,21 @@ def main():
         check("1440 px has no horizontal overflow", b.ev("document.documentElement.scrollWidth") <= 1440)
         for name in ("shot_390.png", "shot_768.png", "shot_1440.png"):
             check("evidence exists: " + name, os.path.isfile(os.path.join(EVID, name)))
+
+        # ---- round-2 additions: accessibility, reduced motion, docs, edge ----
+        css_txt = open(os.path.join(ROOT, "solution", "styles.css"), encoding="utf-8").read()
+        rd_txt = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+        check("a11y: CSS defines :focus-visible styles", ":focus-visible" in css_txt)
+        check("a11y: CSS honours prefers-reduced-motion", "prefers-reduced-motion" in css_txt)
+        check("a11y: page exposes keyboard-focusable controls", b.ev("document.querySelectorAll('button, a[href], input, select, textarea, [tabindex]').length") > 0)
+        check("docs: README embeds a screenshot", "![" in rd_txt and "evidence/" in rd_txt)
+        check("docs: README has a known-limits section", "已知边界" in rd_txt)
+
+        b.go(base + "?t=-100")
+        check("edge: negative ?t clamps to 0", abs(b.ev("window.__app.state().t")) < 1e-9)
+        b.go(base + "?t=999999")
+        check("edge: ?t beyond duration clamps to 30000", abs(b.ev("window.__app.state().t") - 30000) < 1e-6, b.ev("window.__app.state().t"))
+
     finally:
         b.close()
         srv.shutdown()
