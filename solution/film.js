@@ -310,6 +310,96 @@
     text("LUMEN", 640, 682, 14, "400", COL.muted, easeOutCubic(seg(t, 28000, 28800)) * 0.8, "center", 6);
   }
 
+
+  // ---------- art pass (deterministic, depends only on t) ----------
+  function polish(idx, t) {
+    // cinematic vignette
+    var vg = ctx.createRadialGradient(640, 360, 300, 640, 360, 820);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,0.44)");
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    // film slate: top-left label + bottom-right timecode
+    text("LUMEN ONE · 2026 PRODUCT FILM", 64, 40, 11, "400", COL.muted, 0.62, "left", 2);
+    var sec = t / 1000, mm = Math.floor(sec / 60), ss = sec - mm * 60;
+    var tc = "00:" + (mm < 10 ? "0" : "") + mm + ":" + (ss < 10 ? "0" : "") + ss.toFixed(1) + " / 00:30.0";
+    text(tc, 1216, 688, 11, "400", COL.muted, 0.62, "right", 1);
+
+    if (idx === 0) {
+      var ga = easeOutCubic(seg(t, 200, 1800));
+      var gg = ctx.createRadialGradient(640, 320, 20, 640, 320, 500);
+      gg.addColorStop(0, rgba(COL.accent, 0.14 * ga));
+      gg.addColorStop(1, rgba(COL.accent, 0));
+      ctx.fillStyle = gg; ctx.fillRect(0, 0, W, H);
+      // corner crop marks
+      ctx.save(); ctx.globalAlpha = 0.5 * ga; ctx.strokeStyle = COL.muted; ctx.lineWidth = 1.5;
+      var m = 38, L = 18;
+      [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(function (c) {
+        ctx.beginPath(); ctx.moveTo(c[0] + c[2] * L, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * L); ctx.stroke();
+      });
+      ctx.restore();
+    } else if (idx === 1) {
+      var sl = easeOutCubic(seg(t, 4500, 5500));
+      var off = (1 - sl) * 180;
+      if (sl > 0) {
+        ctx.save(); ctx.globalAlpha = sl * 0.95;
+        ctx.strokeStyle = "rgba(238,243,255,0.18)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+        for (var k = 0; k < 5; k++) { var sx = 766 + off + k * 13; ctx.beginPath(); ctx.moveTo(sx, 292); ctx.lineTo(sx, 388); ctx.stroke(); }
+        ctx.fillStyle = rgba(COL.text, 0.62); ctx.textAlign = "left";
+        ctx.font = "700 15px 'Microsoft YaHei', system-ui, sans-serif"; ctx.fillText("LUMEN", 852 + off, 320);
+        ctx.fillStyle = rgba(COL.muted, 0.85); ctx.font = "400 10px 'Microsoft YaHei', system-ui, sans-serif"; ctx.fillText("ONE · 1080P", 852 + off, 338);
+        ctx.fillStyle = COL.accent2; ctx.beginPath(); ctx.arc(1004 + off, 392, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.32)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(1090 + off, 340, 36, Math.PI * 1.08, Math.PI * 1.42); ctx.stroke();
+        ctx.restore();
+      }
+    } else if (idx === 2) {
+      var gl = easeOutCubic(seg(t, 11200, 12400));
+      if (gl > 0) {
+        ctx.save(); ctx.globalAlpha = gl * 0.5;
+        ctx.strokeStyle = rgba(COL.accent, 0.30); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(640, 300, 312, -0.34, 0.34); ctx.stroke();
+        ctx.beginPath(); ctx.arc(640, 300, 312, Math.PI - 0.34, Math.PI + 0.34); ctx.stroke();
+        ctx.beginPath(); ctx.arc(640, 300, 392, 0, Math.PI * 2); ctx.stroke();
+        var oa = (t / 1500) % (Math.PI * 2);
+        ctx.fillStyle = COL.accent2; ctx.beginPath(); ctx.arc(640 + 392 * Math.cos(oa), 300 + 392 * Math.sin(oa), 5, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = gl * 0.08; ctx.strokeStyle = COL.accent; ctx.lineWidth = 2;
+        for (var r2 = 0; r2 < 16; r2++) {
+          var an2 = r2 * Math.PI / 8 + 0.18;
+          ctx.beginPath(); ctx.moveTo(640 + Math.cos(an2) * 400, 300 + Math.sin(an2) * 400);
+          ctx.lineTo(640 + Math.cos(an2) * 700, 300 + Math.sin(an2) * 700); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    } else if (idx === 3) {
+      var a4 = easeOutCubic(seg(t, 19200, 20100));
+      if (a4 > 0) {
+        ctx.save(); ctx.globalAlpha = a4 * 0.9; ctx.strokeStyle = COL.accent2; ctx.lineWidth = 2; ctx.lineCap = "square";
+        var L2 = 22;
+        [[200, 190, 1, 1], [480, 190, -1, 1], [480, 470, -1, -1], [200, 470, 1, -1]].forEach(function (c) {
+          ctx.beginPath(); ctx.moveTo(c[0] + c[2] * L2, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * L2); ctx.stroke();
+        });
+        ctx.strokeStyle = rgba(COL.muted, 0.55); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(340 - 16, 330); ctx.lineTo(340 + 16, 330); ctx.moveTo(340, 314); ctx.lineTo(340, 346); ctx.stroke();
+        ctx.restore();
+      }
+    } else if (idx === 4) {
+      var a5 = easeOutCubic(seg(t, 25200, 26000));
+      if (a5 > 0) {
+        ctx.save(); ctx.globalAlpha = a5;
+        ctx.fillStyle = rgba(COL.accent2, 0.12); ctx.strokeStyle = rgba(COL.accent2, 0.55); ctx.lineWidth = 1;
+        roundRect(640 - 72, 56, 144, 30, 15); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        text("新品首发 · 2026", 640, 76, 13, "400", COL.accent2, a5, "center", 2);
+      }
+      var pp2 = easeOutCubic(seg(t, 27700, 28600));
+      if (pp2 > 0) {
+        ctx.save(); ctx.globalAlpha = pp2;
+        ctx.strokeStyle = rgba(COL.accent, 0.65); ctx.lineWidth = 1.5;
+        roundRect(640 - 112, 602, 224, 50, 25); ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
   var SCENES = [drawS1, drawS2, drawS3, drawS4, drawS5];
 
   function drawFrame(t) {
@@ -324,6 +414,7 @@
     ctx.save();
     ctx.globalAlpha = fin;
     SCENES[idx](t);
+    polish(idx, t);
     ctx.restore();
     var tail = easeOutCubic(seg(t, sc.end - 260, sc.end));
     if (tail > 0.001) {

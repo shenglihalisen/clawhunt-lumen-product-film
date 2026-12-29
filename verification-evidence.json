@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "583.2999999999997"
+   "detail": "700"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(583.2999999999997, 583.2999999999997)"
+   "detail": "(733.3000000000002, 733.3000000000002)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 24566.600000000002, 'len': 81214, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 24600, 'len': 534502, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
@@ -307,7 +307,7 @@
   {
    "name": "deterministic render: two loads at t=14000 share SHA-256",
    "ok": true,
-   "detail": "('a3b331b53348184b', 'a3b331b53348184b')"
+   "detail": "('1e424a1f1df8d2eb', '1e424a1f1df8d2eb')"
   },
   {
    "name": "reference.png similarity >= 0.99",
@@ -408,5 +408,5 @@
   "s4": 1.0,
   "s5": 1.0
  },
- "determinism_sha256": "a3b331b53348184bd998e6fa95cfc5e2940c5104437f018b6057dc3785f60901"
+ "determinism_sha256": "1e424a1f1df8d2eb3d2f653c076b5baf58193da63589f6858b7282636867526e"
 }
