@@ -419,6 +419,15 @@ def main():
         b.go(base + "?t=999999")
         check("edge: ?t beyond duration clamps to 30000", abs(b.ev("window.__app.state().t") - 30000) < 1e-6, b.ev("window.__app.state().t"))
 
+
+        # ---- round-3 additions: markup hygiene, tab order, numeric stability ----
+        html_txt = open(os.path.join(ROOT, "solution", "index.html"), encoding="utf-8").read()
+        check("markup: <html lang> and viewport meta present", ("lang=\"zh-CN\"" in html_txt) and ("name=\"viewport\"" in html_txt))
+        check("markup: no inline onclick handlers", "onclick=" not in html_txt)
+        check("a11y: every control stays in the tab order", b.ev("Array.prototype.every.call(document.querySelectorAll('button, a[href], input, select'), function (el) { return el.tabIndex >= 0; })"))
+
+        check("stability: sceneIndex monotonic and drawAt over 121 frames", b.ev("(function(){var prev=-1;for(var t=0;t<=30000;t+=250){var i=window.__app.sceneIndexAt(t);if(i<prev)return false;prev=i;window.__app.drawAt(t);}return true;})()"))
+
     finally:
         b.close()
         srv.shutdown()

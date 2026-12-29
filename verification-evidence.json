@@ -1,7 +1,7 @@
 {
  "task": "lumen-product-film",
- "checks_total": 75,
- "passed": 75,
+ "checks_total": 79,
+ "passed": 79,
  "all_passed": true,
  "checks": [
   {
@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "583.3"
+   "detail": "583.2999999999997"
   },
   {
    "name": "play button label switches to pause",
@@ -182,7 +182,7 @@
   {
    "name": "pause freezes the timeline",
    "ok": true,
-   "detail": "(583.3, 583.3)"
+   "detail": "(583.2999999999997, 583.2999999999997)"
   },
   {
    "name": "reset returns to t=0 paused",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 24566.800000000003, 'len': 81214, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 24566.600000000002, 'len': 81214, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
@@ -378,6 +378,26 @@
    "name": "edge: ?t beyond duration clamps to 30000",
    "ok": true,
    "detail": "30000"
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: sceneIndex monotonic and drawAt over 121 frames",
+   "ok": true,
+   "detail": ""
   }
  ],
  "reference_similarity": 1.0,

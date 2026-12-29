@@ -36,7 +36,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | 75/75 |
+| `python tools/verify.py` | 79/79 |
 | 5 张分镜帧 vs `?clean=1&t=` 实拍 | 相似度全部 1.0000 |
 | 时间轴 / 缓动 Python 复算 | `sceneIndexAt` 11 个采样点一致；缓动差 < 1e-9 |
 | `?clean=1&t=14000` 两次加载 | 截图 SHA 一致（a3b331b5…） |
@@ -61,4 +61,4 @@ MIT。片中文字、分镜、代码、参考帧均为原创；LUMEN ONE 是虚�
 
 ---
 
-**English.** LUMEN ONE is a 30-second product film for a fictional pocket projector, drawn frame by frame on a 1280×720 Canvas 2D by one pure `drawFrame(t)` function — five scenes, no randomness, nothing time-dependent outside `t`. `?t=` freezes any millisecond, `?clean=1` gives the raw 1280×720 frame, and `python tools/verify.py` compares the five storyboard stills pixel-wise (75/75). MIT.
+**English.** LUMEN ONE is a 30-second product film for a fictional pocket projector, drawn frame by frame on a 1280×720 Canvas 2D by one pure `drawFrame(t)` function — five scenes, no randomness, nothing time-dependent outside `t`. `?t=` freezes any millisecond, `?clean=1` gives the raw 1280×720 frame, and `python tools/verify.py` compares the five storyboard stills pixel-wise (79/79). MIT.
