@@ -172,7 +172,7 @@
   {
    "name": "play advances the timeline",
    "ok": true,
-   "detail": "583.3"
+   "detail": "600"
   },
   {
    "name": "play button label switches to pause",
@@ -237,7 +237,7 @@
   {
    "name": "export frame produces a PNG data URL (> 20k chars)",
    "ok": true,
-   "detail": "{'t': 24566.600000000002, 'len': 81214, 'head': 'data:image/png;base64,iVBORw0K'}"
+   "detail": "{'t': 24566.800000000003, 'len': 81214, 'head': 'data:image/png;base64,iVBORw0K'}"
   },
   {
    "name": "export status message shown",
